@@ -7,14 +7,12 @@ import seaborn as sns
 import subprocess
 import time
 
-"""
 try:
     subprocess.run(["./generator"], check=True)
 except:
     subprocess.run(["go build generator.go"], shell=True, check=True)
-    time.sleep(5)
+    time.sleep(3)
     subprocess.run(["./generator"], shell=True, check=True)
-"""
 
 data = pd.read_csv("results.csv", header=None)
 
