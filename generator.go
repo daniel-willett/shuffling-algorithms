@@ -30,7 +30,7 @@ func test(arr []int, rng *rand.Rand){
 
 
 func main(){
-	var arrLen int = 52
+	var deckSize int = 52
 	var reps int = 10000000
 
 	//This queries how many CPU cores we can use
@@ -55,17 +55,17 @@ func main(){
 				uint64(workerID+1001),
 			))
 
-			arr := make([]int, arrLen)
+			arr := make([]int, deckSize)
+			stringForm := make([]string, deckSize)
 
 			for deck:=workerID; deck<reps; deck+=workers{
-				for i:=1; i<=arrLen; i++{
+				for i:=1; i<=deckSize; i++{
 					arr[i-1]=i //Set the deck to an ordered deck of cards
 				}
 
 				fisherYates(arr, rng) //Shuffle
 				//test(arr,rng)
 
-				stringForm := make([]string, arrLen) //Apparently this is necessary to stop goroutines writing on each other's work
 				for index, value := range arr{
 					stringForm[index] = strconv.Itoa(value)
 				}
